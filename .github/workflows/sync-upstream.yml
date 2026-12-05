@@ -1,0 +1,75 @@
+---
+# Keeps this fork in step with home-assistant/apps.
+# Weekly (and on demand) it merges upstream into a `sync/upstream` branch and
+# opens or refreshes a pull request listing every app whose version changed,
+# so nothing reaches master without a human looking at it first.
+name: Sync upstream
+
+# yamllint disable-line rule:truthy
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-upstream
+
+env:
+  UPSTREAM: https://github.com/home-assistant/apps.git
+  BRANCH: sync/upstream
+
+jobs:
+  sync:
+    if: github.repository_owner != 'home-assistant'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out master
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Merge upstream
+        id: merge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --quiet "$UPSTREAM" \
+            master:refs/remotes/upstream/master
+          behind=$(git rev-list --count HEAD..upstream/master)
+          echo "behind=$behind" >> "$GITHUB_OUTPUT"
+          if [ "$behind" -eq 0 ]; then
+            echo "Already up to date."
+            exit 0
+          fi
+          git checkout -B "$BRANCH"
+          git merge --no-edit upstream/master
+
+      - name: Build version report
+        if: steps.merge.outputs.behind != '0'
+        env:
+          BEHIND: ${{ steps.merge.outputs.behind }}
+        run: |
+          .github/scripts/upstream-report.sh origin/master HEAD "$BEHIND" \
+            | tee report.md
+
+      - name: Push branch and open pull request
+        if: steps.merge.outputs.behind != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git push --force-with-lease origin "$BRANCH"
+          pr=$(gh pr list --head "$BRANCH" --state open \
+            --json number --jq '.[0].number')
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --body-file report.md
+          else
+            gh pr create --base master --head "$BRANCH" \
+              --title "Sync with upstream home-assistant/apps" \
+              --body-file report.md
+          fi
