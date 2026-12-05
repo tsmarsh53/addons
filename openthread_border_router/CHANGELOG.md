@@ -1,6 +1,153 @@
 # Changelog
 
+## 3.5.0
+
+- Don't deassert DTR/RTS on the network device pty @TheJulianJES (#46)
+- Update OTBR stable to v2026.11.0 @agners (#45)
+  - Fix mDNS service resolution retries and subscribe to mDNS on the interface of the request
+  - REST API: Support Enhanced Route TLV in network diagnostics
+  - Various fixes and stability improvements in OpenThread and OTBR
+- Replace universal-silabs-flasher with aiospinel @agners (#27)
+- Update OTBR beta to v2026.12.0 @[renovate[bot]](https://github.com/apps/renovate) (#43)
+  - Keep the Home Assistant vendor information and Border Agent service name after a factory reset, instead of advertising as "OpenThread BR (unspecified vendor)" until the app is restarted
+  - REST API: Support unicast IPv6 addresses as destination in network diagnostic, counter reset and energy scan tasks
+  - Various fixes and stability improvements in OpenThread and OTBR
+- Update home-assistant/base-debian image to trixie-2026.11.1 @[renovate[bot]](https://github.com/apps/renovate) (#41)
+- Move the s6 user bundle to user-bundles.d @owine (#33)
+
+## 3.4.0
+
+- Show timestamps in app logs by default
+- Update OTBR stable to v2026.10.0
+  - Routes to external networks announced by other Border Routers in the Thread network (e.g. Apple/Google) are no longer added to the host, which avoids routing loops and mesh congestion on multi Border Router networks. Routes to Thread devices are not affected
+  - Channel changes (pending dataset) are now confirmed with the Thread leader instead of being applied locally
+  - Various fixes and stability improvements in OpenThread and OTBR
+- Update OTBR beta to v2026.11.0
+  - Fix mDNS service resolution retries and subscribe to mDNS on the interface of the request
+  - REST API: Support Enhanced Route TLV in network diagnostics
+  - Various fixes and stability improvements in OpenThread and OTBR
+- Update universal-silabs-flasher to v0.1.3
+- Update base image to trixie-2026.11.0
+- Fix app URL in config.yaml
+- Publish app to GHCR
+
+## 3.3.0
+
+- Bump to OTBR POSIX version fd872ab9 (tag v2026.09.0)
+  - Thread 1.4 Credentials Sharing (ePSKc): share Thread network credentials with other devices directly from the Web UI
+  - Web UI: QR codes are now generated locally instead of using a remote service
+  - Various fixes and stability improvements in OpenThread and OTBR
+- Bump beta to OTBR POSIX version cb4bdae2 (tag v2026.10.0)
+  - Routes to external networks announced by other Border Routers in the Thread network (e.g. Apple/Google) are no longer added to the host, which avoids routing loops and mesh congestion on multi Border Router networks. Routes to Thread devices are not affected
+  - Channel changes (pending dataset) are now confirmed with the Thread leader instead of being applied locally
+  - Various fixes and stability improvements in OpenThread and OTBR
+- Explicitly request the network permissions the app needs, in preparation for an upcoming Supervisor change
+
+## 3.2.1
+
+- Keep retrying unavailable network RCPs without crashing the app
+
+## 3.2.0
+
+- Bump to OTBR POSIX version 337711e7 (tag v2026.08.0)
+  - Improved startup robustness: multicast router setup is retried on transient errors
+  - Various fixes and stability improvements in OpenThread
+- Bump beta to OTBR POSIX version fd872ab9 (tag v2026.09.0)
+  - Thread 1.4 Credentials Sharing (ePSKc): share Thread network credentials with other devices directly from the Web UI
+  - Web UI: QR codes are now generated locally instead of using a remote service
+  - Upstream DNS resolution for Thread devices is now fixed in OpenThread itself (the workaround from 3.1.2 remains in place for stable)
+  - Various fixes and stability improvements in OpenThread and OTBR
+
+## 3.1.2
+
+- Fix upstream DNS/DNS64 resolution for Thread devices by not binding the upstream DNS resolver socket to the infra interface (fixes #3947, regression since 2.12.0)
+
+## 3.1.1
+
+- Bump beta to OTBR POSIX version d83ddc62 to test ePSKc / Thread 1.4 Credentials Sharing support ahead of the upstream `release-v2026.09.0` tag
+
+## 3.1.0
+
+- Bump to OTBR POSIX version ec16e396 (tag v2026.07.0)
+- Bump beta to OTBR POSIX version 337711e7 (tag v2026.08.0)
+
+## 3.0.2
+
+- Honor the configured `otbr_log_level` for the OTBR web interface (previously always logged at info level)
+- Bump beta to OTBR POSIX version ec16e396 (tag v2026.07.0)
+
+## 3.0.1
+
+- Backport fix for [CVE-2026-8369](https://github.com/advisories/GHSA-f6vh-g7gh-wh6h) to stable. This only affects users who have enabled NAT64 and use an untrusted network.
+
+## 3.0.0
+
+- Thread 1.4 is now stable and OpenThread's built-in mDNS is now the default
+- The beta toggle has been changed back to stable. If you want to run beta again, please turn it back on.
+- Bump beta to OTBR POSIX version 78d9c289 (2026-05-19 23:38:25 -0700)
+- Bump serialx to 1.8.0
+
+## 2.16.8
+
+- Use regular hostname with "-otbr" suffix in beta mode to make OTBR recognizable
+
+## 2.16.7
+
+- Print a warning if IPv6 routing is not enabled
+
+## 2.16.6
+
+- Fix and improve NAT64 firewall rules
+- Enable recovery mechanism from "radio tx timeout" errors for beta
+- Narrow non-firewall forwarding rules to Thread interface
+
+## 2.16.5
+
+- Add `backbone_interface` option to override the network interface used for IPv6 routing.
+
+## 2.16.4
+
+- Fix race condition during startup if web frontend is enabled
+
+## 2.16.3
+
+- Ignore ephemeral temporary settings files in migration
+
+## 2.16.2
+
+- Fix TREL being disabled by default in beta mode
+
+## 2.16.1
+
+- Fix listen address of OTBR Web UI
+
+## 2.16.0
+
+- Add beta toggle to switch between Thread 1.3 (stable) and Thread 1.4 (beta)
+- Beta mode uses OpenThread's built-in mDNS instead of mDNSResponder
+
+## 2.15.3
+
+- Fix inconsistent startup for adapters that remap hardware flow control pins for firmware flashing.
+
+## 2.15.2
+
+- Add baudrate list option 1000000 (Nordic Semiconductor nRF Connect SDK firmware)
+
+## 2.15.1
+
+- Make radio spinel recovery more reliable by clearing source match tables before restoring
+
+## 2.15.0
+
+- Automatically migrate the active dataset to a new adapter when changing the addon serial port path.
+
+## 2.14.0
+
+- Remove firmware flashing from the addon, this is now handled by Core 2025.7.0.
+
 ## 2.13.0
+
 - Bump to OTBR POSIX version b067e5ac (2025-01-13 22:32:22 -0500)
 - Bump universal-silabs-flasher to 0.0.28
 - Remove dataset deletion REST API backwards compatibility patch. The minimum Core version for this add-on is now 2023.9.0
@@ -23,10 +170,12 @@
 - Update flasher script to work with Home Assistant Yellow with CM5
 
 ## 2.12.1
+
 - Fix possible race condition between otbr-agent-configure and otbr-agent-rest-discovery
   services causing failed startup ([#3826](https://github.com/home-assistant/addons/issues/3826))
 
 ## 2.12.0
+
 - Bump universal-silabs-flasher to 0.0.23
 - Bump OTBR firmwares to latest versions
 - Bump to OTBR POSIX version b041fa52daa (2024-11-14 08:18:28 -0800)
@@ -34,7 +183,7 @@
 
 ## 2.11.1
 
--  Fix issue with USB TI CC2652 based devices
+- Fix issue with USB TI CC2652 based devices
 
 ## 2.11.0
 

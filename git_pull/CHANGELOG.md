@@ -1,5 +1,49 @@
 # Changelog
 
+## 9.1.1
+
+- git_pull: Mark deployment_key as password @agners (#9)
+- git_pull: Only use deployment_key for SSH repositories @agners (#8)
+- git_pull: Do not wipe /config when the clone fails @agners (#7)
+- Update home-assistant/base image to 3.24-2026.11.0 @[renovate[bot]](https://github.com/apps/renovate) (#5)
+
+## 9.1.0
+
+- Update base image to Alpine 3.24
+- Publish app to GHCR
+
+## 9.0.4
+
+- Fix HTTPS authentication with `deployment_user`/`deployment_password`
+  always failing with `fatal: refusing to work with credential missing host
+  field`. The credentials were piped only to `git credential approve`, while
+  `git credential fill` ran with empty input.
+
+## 9.0.3
+
+- Fix `git-clone`'s restore-after-clone step copying a stale/corrupt `.git`
+  directory from the pre-clone backup into the freshly cloned repository,
+  which could corrupt the new clone's git metadata. `.git` is now excluded
+  from that restore step, same as `*.yaml`/`*.yml`.
+
+## 9.0.2
+
+- Fix `.storage/` and other hidden files/directories being silently dropped from
+  the pre-clone backup (they were never restored after the initial clone into
+  an existing `/config`, because `cp -rf /config/*` does **not** match dotfiles).
+  Use `cp -rf /config/.` instead, which copies directory contents including
+  hidden entries.
+
+## 9.0.1
+
+- Replace eval+extglob with find for restoring non-YAML files after clone
+
+## 9.0.0
+
+- Update base image to Alpine 3.23
+- Drop unsupported architectures
+- Remove advanced flag in the app config
+
 ## 8.0.1
 - Fix bashio warn(ing) logger usage breaking deployment keys
 

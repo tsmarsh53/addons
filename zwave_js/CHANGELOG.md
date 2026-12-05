@@ -1,5 +1,897 @@
 # Changelog
 
+## 1.11.0
+
+### Z-Wave JS 15.31.2...15.32.3
+
+#### Features
+
+- ESPHome encryption keys no longer have to be URL-encoded manually
+
+#### Bugfixes
+
+- OTA firmware updates can now be queued for multiple devices and are transferred one at a time
+- Hardened firmware update, download, extraction, and transfer
+- Hardened NVM backup and restore
+- Improved the data validation and error handling in several command handlers
+- Scene labels are now updated automatically without a re-interview
+- Fixed several issues with connections to ESPHome based Z-Wave proxies
+- Tons of smaller stability improvements
+
+#### Config file changes
+
+- Add Heatit Z-Smoke2 230V and allow Basic Set interconnects
+- Add a setpoint range of 4-28 °C to Danfoss LC-13
+- Preserve and label endpoints on Qubino Flush Dimmer Plus (ZMNHDD)
+- Remove undocumented endpoint labels on Heatit Z-Push Button 4
+- Add the missing third switch label on McoHome MH-S513
+- Group shutter endpoints on Shelly Wave Shutter (QLSH-001P10EU)
+- Correct endpoint 2 and group the blind on Qubino Flush Shutter DC (ZMNHOD)
+- Add the digital port mode and endpoint names to Quby 6500-1400-6000
+- Add endpoint labels to several Fibaro and Shelly devices
+- Add the NOVON manufacturer and five of its devices
+- Add Central Scene labels for 61 devices
+
+### Detailed changelogs
+
+- [Z-Wave JS UI 11.26.2](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.26.2)
+- [Z-Wave JS UI 11.26.1](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.26.1)
+- [Z-Wave JS UI 11.26.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.26.0)
+- [Z-Wave JS UI 11.25.2](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.25.2)
+- [Z-Wave JS 15.32.3](https://github.com/zwave-js/zwave-js/releases/tag/v15.32.3)
+- [Z-Wave JS 15.32.2](https://github.com/zwave-js/zwave-js/releases/tag/v15.32.2)
+- [Z-Wave JS 15.32.1](https://github.com/zwave-js/zwave-js/releases/tag/v15.32.1)
+- [Z-Wave JS 15.32.0](https://github.com/zwave-js/zwave-js/releases/tag/v15.32.0)
+- [Z-Wave JS Server 3.12.0](https://github.com/zwave-js/zwave-js-server/releases/tag/3.12.0)
+
+## 1.10.0
+
+### Z-Wave JS 15.31.1...15.31.2
+
+#### Bugfixes
+
+- Reject invalid statuses in Powerlevel Test Node Reports
+- Set the device class to Static Controller when migrating controllers to the 700 or 800 series
+
+#### Config file changes
+
+- Group whole-device control aggregates on Zipato/Philio PAN04
+- Group whole-device control aggregates on Vemmio DS100
+- Group whole-device totals on Zipato/Philio PAB01 energy meters
+- Group whole-device totals on Qubino 3-Phase Smart Meter (ZMNHXD)
+- Group all endpoints on Aeotec Indoor Siren 6 (ZW164)
+- Group variable-speed pump endpoints for Intermatic PE653
+- Group shutter endpoints for Shelly Wave Shutter (QNSH-001P10)
+- Group shutter endpoints for Qubino Flush Shutter DC (ZMNHCD)
+- Correct the Merten 506004 device configuration
+- Send Multilevel Switch v1 frames to the Springs RSZ1
+
+### Z-Wave JS UI 11.24.3...11.25.1
+
+#### Features
+
+- Add an option to enable Configuration CC entities by default
+- Limit column filter choices to values in the filtered rows
+- Show minimum, maximum, and step values in value hints
+
+#### Bugfixes
+
+- Allow boolean actuators on broadcast and multicast nodes to be turned off
+- Correct Home Assistant discovery for kVAh and pulse count electric meters
+- Use the circuit 4 state topic for Intermatic PE653 circuit 4
+- Generate valid color temperature value templates for warm and cold white lights
+- Clear retained MQTT discovery and value topics with an empty payload
+- Explain that SmartStart names and locations are shared with integrations
+- Improve firmware warning grammar
+- Preserve network graph filters when clicking the background
+- Scroll navigation tabs when their labels do not fit
+- Wrap long option labels in value dropdowns
+
+### Detailed changelogs
+
+- [Z-Wave JS UI 11.25.1](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.25.1)
+- [Z-Wave JS UI 11.25.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.25.0)
+- [Z-Wave JS 15.31.2](https://github.com/zwave-js/zwave-js/releases/tag/v15.31.2)
+
+## 1.9.1
+
+### Z-Wave JS 15.31.0...15.31.1
+
+#### Bugfixes
+
+- Resolved an issue preventing `restoreNVM()` and 500-series OTW updates from aborting during soft reset
+- Retry the original command after a delay when nodes respond with "Application Busy" instead of the expected response
+- Fixed an issue where `maxDataRate` could become `-Infinity` for ready nodes without a known data rate
+- Prevent multiple network-wide route rebuilds from running simultaneously
+
+#### Config file changes
+
+- Name and group the endpoints of the Aeotec HEM 8
+- Add a manual value refresh delay for Leviton VRI06
+- Add manual refresh delays for Leviton VRMX1 and VRS15
+
+### Detailed changelogs
+
+- [Z-Wave JS UI 11.24.3](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.24.3)
+- [Z-Wave JS 15.31.1](https://github.com/zwave-js/zwave-js/releases/tag/v15.31.1)
+
+## 1.9.0
+
+### Z-Wave JS 15.29.0...15.31.0
+
+#### Features
+
+- Add support for grouping endpoints
+
+#### Config file changes
+
+- Add a manual refresh delay for Leviton DZ6HD
+- Correct Shelly Wave Shutter moving time units
+- Update the Aeotec ZWA056 Water Sensor 8 configuration
+- Correct the acceleration sensor unit factor for Aeotec ZWA055 Door / Window Sensor 8
+- Add Aeotec ZWA066 MultiSensor 8
+- Add Shenzhen Neo NAS-WS02Z Water Sensor
+- Add Nice FGD-223 Double Dimmer-Control
+- Fix several Qubino ZMNHTD parameter errors
+- Correct the value size of Qubino ZMNHTD parameter 40
+- Map root reports to endpoint 1 on Remotec ZXT-800 and add a fingerprint
+- Fix configuration conditions with invalid firmware version formatting that never matched
+
+### Detailed changelogs
+
+- [Z-Wave JS UI 11.24.2](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.24.2)
+- [Z-Wave JS 15.31.0](https://github.com/zwave-js/zwave-js/releases/tag/v15.31.0)
+- [Z-Wave JS 15.30.0](https://github.com/zwave-js/zwave-js/releases/tag/v15.30.0)
+- [Z-Wave JS Server 3.11.0](https://github.com/zwave-js/zwave-js-server/releases/tag/3.11.0)
+
+## 1.8.1
+
+### Z-Wave JS Server 3.10.2
+
+#### Bugfixes
+
+- Fixes an issue that could prevent clients from receiving "node removed" events
+- Refuse new client connections while the driver is temporarily not ready
+
+### Detailed changelogs
+
+- [Z-Wave JS UI 11.24.1](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.24.1)
+- [Z-Wave JS Server 3.10.2](https://github.com/zwave-js/zwave-js-server/releases/tag/3.10.2)
+
+## 1.8.0
+
+### Z-Wave JS 15.27.1...15.29.0
+
+#### Features
+
+- Queued commands that are redundant are now deduplicated automatically
+
+#### Bugfixes
+
+- Fixed an issue preventing controller firmware updates from starting properly
+- Work around an issue where some controllers on Z-Wave SDK 8.0.0 that had migrated from an old 500 series controller would behave like sleeping nodes
+- Prevent SONOFF controllers from entering the bootloader during startup on Windows
+- Correct signal-to-noise margin units from dBm to dB
+- Fixed how some commands were handled internally to improve spec compliance
+- Fields in incoming commands that are unexpected for the version supported by the end device are now ignored
+- Fixed an issue where spurious "unknown" notification sensor entities could be created
+- Fixed an issue where the regular background RSSI measurements could prevent refreshing the status of some legacy devices in some scenarios
+
+#### Config file changes
+
+- Fix malformed notifications from HomeSeer FS100 devices
+- Add labels to several devices' endpoints
+- Correct external sensor resistance options for Heatit Z-TRM7
+- Add fingerprint `0x0c02:0x3002` to Fibargroup FGSD-002
+- Update Zooz ZEN32 for firmware 3.30
+- Add Aeotec ZWA056 Water Sensor 8
+- Add Aeotec ZWA065 Siren 8
+- Add Aeotec ZWA057 aërQ Temperature and Humidity Sensor 8
+- Add Aeotec ZWA055 Door / Window Sensor 8
+- Update Inovelli VZW32-SN P50 and P107 for firmware 2.4
+- Add Zooz ZEN12 800LR Motion Dimmer
+- Add Zooz ZEN37 parameter 10 for firmware 2.40
+- Add an Off option for Heatit Z-TRM7 standby display brightness
+- Update Zooz configurations for new firmware parameters
+- Add Simon 100 Battery Master Roller Blind
+- Update Inovelli VZW32-SN P111 to match the public documentation
+
+### Z-Wave JS UI 11.22.3...11.24.0
+
+#### Features
+
+- Add a speed column to the control panel
+- Add environment metadata to debug capture sessions
+
+### Detailed changelogs
+
+- [Z-Wave JS UI 11.24.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.24.0)
+- [Z-Wave JS UI 11.23.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.23.0)
+- [Z-Wave JS 15.29.0](https://github.com/zwave-js/zwave-js/releases/tag/v15.29.0)
+- [Z-Wave JS 15.28.0](https://github.com/zwave-js/zwave-js/releases/tag/v15.28.0)
+
+## 1.7.1
+
+### Z-Wave JS 15.27.0...15.27.1
+
+#### Bugfixes
+
+- Fixes an issue with older Z-Wave.me controllers becoming unresponsive during startup
+
+#### Config file changes
+
+- Add a fingerprint for the Climax SDCO smoke and carbon monoxide detector
+
+### Detailed changelogs
+
+- [Z-Wave JS UI 11.22.3](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.22.3)
+- [Z-Wave JS 15.27.1](https://github.com/zwave-js/zwave-js/releases/tag/v15.27.1)
+
+## 1.7.0
+
+This release includes performance improvements for the startup phase of large networks
+
+### Z-Wave JS 15.26.0...15.27.0
+
+#### Features
+
+- Added support for opening PTI Zniffer trace captures
+
+#### Bugfixes
+
+- Fixed an issue where zero-valued enums could be restored incorrectly from the network cache
+- Continue the User Code CC interview when User Credential CC capabilities are unknown
+
+#### Config file changes
+
+- Add Heatit Z-TRM7 and standardize Heatit config parameters across devices
+- Add product ID `0x5600` for YRM276 with the ZW3 module (700 series)
+- Remove Multi Channel CC support for the Vero Duco CO2 sensor
+- Update the manual URL for Lamp-ZW2
+
+### Detailed changelogs
+
+- [Z-Wave JS UI 11.22.2](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.22.2)
+- [Z-Wave JS UI 11.22.1](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.22.1)
+- [Z-Wave JS 15.27.0](https://github.com/zwave-js/zwave-js/releases/tag/v15.27.0)
+- [Z-Wave JS Server 3.10.1](https://github.com/zwave-js/zwave-js-server/releases/tag/3.10.1)
+
+## 1.6.1
+
+Fixes the add-on taking 30 seconds to stop and exiting with code 137
+
+## 1.6.0
+
+This release extends the credential management functionality with a dedicated UI with support for more credential types, credential learning, and admin code support.
+
+### Z-Wave JS 15.25.0...15.26.0
+
+#### Features
+
+- Ongoing interviews are now paused during inclusion, security bootstrapping, and exclusion, greatly improving reliability when adding multiple devices at once
+
+#### Bugfixes
+
+- Added a workaround for some locks that send an incorrect report immediately after starting credential learning
+- Increased timeouts for bulk-deleting users and credentials
+- Fixed several issues that could lead to stale credentials being cached
+
+#### Config file changes
+
+- Add UltraPro 800 Series On/Off Switch
+- Add UltraPro 800 Series dimmer
+- Add GR-105N device configuration
+- Add Nexa ZPR-111 parameters
+- Corrected and cleaned up all Fibaro device files
+- Fix broken link to Honeywell T6 Pro manual
+
+### Z-Wave JS UI 11.21.0...11.22.0
+
+#### Features
+
+- The statistics opt-in popup is no longer shown - this setting is fully managed in Home Assistant now
+
+#### Bugfixes
+
+- Improved security of the API
+- Refresh broadcast virtual nodes after node removal to avoid querying removed nodes
+- Separated virtual and physical devices in the nodes table
+- Show group ID instead of the redundant endpoint in the association group dropdown
+
+### Detailed changelogs
+
+- [Z-Wave JS UI 11.22.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.22.0)
+- [Z-Wave JS UI 11.21.1](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.21.1)
+- [Z-Wave JS 15.26.0](https://github.com/zwave-js/zwave-js/releases/tag/v15.26.0)
+
+## 1.5.0
+
+### Z-Wave JS 15.24.2...15.25.0
+
+#### Features
+
+- Support reporting a node's interview progress as a percentage (0–100%)
+
+#### Bugfixes
+
+- Fixed an issue where Z-Wave JS could silently get stuck with a closed/failed serial port
+- Fixed an issue where Scene Activation CC could be missing for some devices
+- Improved handling of reports that are split across multiple frames, sometimes causing weird configuration parameter descriptions
+- Fixed a driver crash that could occur when receiving certain malformed Notification Reports
+- Improved compatibility with locks that support both User Code CC and User Credential CC
+- Fixed an issue where setting PIN codes on older door locks could fail with a non-descriptive error message
+
+#### Config file changes
+
+- Add fingerprints to Kwikset HC620
+- Correct label of "Twist Assist" parameter on Danalock V3-BTZE, limit to firmware < 0.22
+- Add AUS/NZ fingerprint to Aeotec Water Sensor 7 Pro
+- Update Zooz ZEN35 for firmware 1.40 and correct some labels
+- Add Jasco 76592 (ZWN4016) In-Wall Smart Switch
+
+### Z-Wave JS UI 11.19.1...11.21.0
+
+#### Features
+
+- Added support for multicast/broadcast groups
+- Show a node's interview progress as a percentage
+
+#### Bugfixes
+
+- Apply imported node metadata correctly across both wrapped and legacy `nodes.json` formats
+- Add the LZW45 to the Inovelli RGBW Home Assistant discovery template
+- Keep the node index map consistent after a node is removed
+- Several security improvements
+
+### Detailed changelogs
+
+- [Z-Wave JS UI 11.21.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.21.0)
+- [Z-Wave JS UI 11.20.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.20.0)
+- [Z-Wave JS 15.25.0](https://github.com/zwave-js/zwave-js/releases/tag/v15.25.0)
+- [Z-Wave JS 15.24.3](https://github.com/zwave-js/zwave-js/releases/tag/v15.24.3)
+- [Z-Wave JS Server 3.10.0](https://github.com/zwave-js/zwave-js-server/releases/tag/3.10.0)
+
+## 1.4.0
+
+### Z-Wave JS 15.24.0...15.24.2
+
+#### Features
+
+- Added bulk-delete APIs for credentials
+
+#### Bugfixes
+
+- Fixed an issue where local/remote protection state would not update in the UI after changing it
+- Fix: adding users was not possible on locks using User Code CC
+- Added a workaround for an issue with some controllers that could not enter inclusion mode because the SUC was missing from the network
+
+#### Config file changes
+
+- Map Basic Set to Binary Sensor for Fibaro FGMS001
+- Add lifeline association and remove Binary Switch CC for iBlinds v2
+- Add new fingerprint for Honeywell TH6320ZW2007
+
+### Z-Wave JS UI 11.17.0...11.19.1
+
+#### Features
+
+- Added a **Last Awake** column for battery-powered nodes, shown as a localized date and time
+
+#### Bugfixes
+
+- Fixed a socket reconnection loop and a trust proxy validation error
+- Restore the debug log level on driver restart during a capture session
+- Fixed performance issues and glitches in the nodes table
+
+### Detailed changelogs
+
+- [Z-Wave JS UI 11.19.1](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.19.1)
+- [Z-Wave JS UI 11.19.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.19.0)
+- [Z-Wave JS UI 11.18.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.18.0)
+- [Z-Wave JS UI 11.17.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.17.0)
+- [Z-Wave JS 15.24.2](https://github.com/zwave-js/zwave-js/releases/tag/v15.24.2)
+- [Z-Wave JS 15.24.0](https://github.com/zwave-js/zwave-js/releases/tag/v15.24.0)
+- [Z-Wave JS Server 3.9.0](https://github.com/zwave-js/zwave-js-server/releases/tag/3.9.0)
+
+## 1.3.0
+
+### Z-Wave JS 15.23.2...15.23.5
+
+#### Features
+
+- Added a new API to manage credentials across a range of legacy and modern devices
+
+#### Bugfixes
+
+- Fixed an issue where connection to encrypted ESPHome Z-Wave proxies would fail when unrelated commands were received during the handshake
+- Interviewed Notification CC capabilities are no longer overwritten when applying alarm mappings from compat flags
+
+#### Config file changes
+
+- Update parameters for Zooz ZSE44 firmware 2.40
+- Add Philio PAC03 Mitsubishi IT adapter
+
+### Z-Wave JS Server 3.8.0
+
+#### Features
+
+- Support the new credential API in Z-Wave JS
+- Bump schema to 48
+
+### Z-Wave JS Server 3.7.0
+
+#### Features
+
+- Bump schema to 47
+- Add several low-level commands
+
+### Detailed changelogs
+
+- [Z-Wave JS UI 11.16.2](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.16.2)
+- [Z-Wave JS UI 11.16.1](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.16.1)
+- [Z-Wave JS 15.23.5](https://github.com/zwave-js/zwave-js/releases/tag/v15.23.5)
+- [Z-Wave JS 15.23.4](https://github.com/zwave-js/zwave-js/releases/tag/v15.23.4)
+- [Z-Wave JS 15.23.3](https://github.com/zwave-js/zwave-js/releases/tag/v15.23.3)
+- [Z-Wave JS 15.23.2](https://github.com/zwave-js/zwave-js/releases/tag/v15.23.2)
+- [Z-Wave JS Server 3.7.0](https://github.com/zwave-js/zwave-js-server/releases/tag/3.7.0)
+- [Z-Wave JS Server 3.8.0](https://github.com/zwave-js/zwave-js-server/releases/tag/3.8.0)
+
+## 1.2.0
+
+This release corrects the Z-Wave logfile path to be consistent with the defaults used by Z-Wave JS UI.
+
+### Z-Wave JS 15.23.0
+
+#### Bugfixes
+
+- Fixed an issue where Z-Wave.me UZB controllers could hang during NVM backup
+
+#### Config file changes
+
+- Add configuration for Inovelli VZW30-SN
+- Improve configuration files for Inovelli VZW30-SN, VZW31-SN, and VZW32-SN
+- Standardize **Control Associated Device** triggers across 7x series Zooz switches
+
+### Detailed changelogs
+
+- [Z-Wave JS 15.23.0](https://github.com/zwave-js/zwave-js/releases/tag/v15.23.0)
+
+## 1.1.0
+
+This release includes an improvement to how Window/Door sensors are represented. Previously exposed as several binary sensors, which did not all work for all devices, they are now exposed as a single **Opening state** sensor with three states: Closed/Open/Tilted. The Tilted state is only exposed after a device has reported this.
+
+The old binary sensors are still supported, but will be hidden by default and removed in a future release.
+Switch to the new **Opening state** sensor as soon as possible.
+
+Note that this feature will only come into effect in Home Assistant 2026.4.0.
+
+### Z-Wave JS 15.22.1
+
+#### Bugfixes
+
+- Fixes an issue where the moving state of certain covers could be stuck on "opening" or "closing"
+
+### Z-Wave JS 15.22.0
+
+#### Features
+
+- Add a new synthetic **Opening state** variable with 3 states to represent door/window state: Closed/Open/Tilt
+
+#### Bugfixes
+
+- Reduce network congestion when automatically polling devices
+- Fixed an issue where Alarm Sensor CC was not interviewed when Notification CC is supported in version 1
+- User Code CC values (user codes and statuses) are no longer updated optimistically
+- Reduced the memory footprint by 3-5 MB
+
+#### Config file changes
+
+- Improved support for Hoppe eHandle window and handle states
+
+### Z-Wave JS UI 11.15.1
+
+#### Features
+
+- Simplified config parameter management for multiple similar devices using configuration templates
+- The debug capture wizard can now be used to diagnose startup issues
+- Optimized frontend API communication
+- Setting destructive configuration parameters now requires confirmation
+- Added a setting to show labels on all navigation tabs
+- The network graph is now always updated live, and no longer re-layouts everything on updates
+- Support value ranges with gaps in number inputs
+
+#### Bugfixes
+
+- Display **unknown** for null/undefined values with units and fix battery level null display
+- Warn when trying to create associations for LR nodes
+- Fix broken UI snackbar
+- Fix background RSSI chart showing blank on second open
+- Prevent logging to file when log is disabled
+- Display **unknown** for CC values instead of **null** when the value represents an unknown state
+- Prevent last seen time from being cut off in compact view
+
+### Detailed changelogs
+
+- [Z-Wave JS 15.22.1](https://github.com/zwave-js/zwave-js/releases/tag/v15.22.1)
+- [Z-Wave JS 15.22.0](https://github.com/zwave-js/zwave-js/releases/tag/v15.22.0)
+- [Z-Wave JS UI 11.15.1](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.15.1)
+- [Z-Wave JS UI 11.15.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.15.0)
+- [Z-Wave JS UI 11.14.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.14.0)
+- [Z-Wave JS UI 11.13.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.13.0)
+
+## 1.0.1
+
+- Migrate security keys from the OZW format to the Z-Wave JS format automatically
+- Configure Z-Wave JS's device config priority dir correctly
+
+### Z-Wave JS 15.21.0
+
+#### Bugfixes
+
+- Most changes to configuration files are now applied without needing to re-interview devices
+- Disconnected batteries no longer expose a battery level of 0% and instead show as unavailable
+- Hide unnecessary Basic CC and Multilevel Switch CC values on some devices
+- Fixed a rare communication issue that could cause unnecessary re-transmissions, mark devices as dead, or fail to send sleeping devices back to sleep
+
+#### Config file changes
+
+- Update Zooz ZSE42 config to firmware 2.30
+- Update Zooz ZEN32 config to the latest firmware
+- Add Zooz ZEN56, update ZEN32, 71, 72, 77
+- Complete device config for Contec/Da Vinci Touch Panel (FW 10.10)
+- Updated several config files to use value ranges with gaps and step sizes instead of mentioning the allowable range in the parameter description
+- Unified the definition of "Basic Set Value" parameters across device files
+
+### Z-Wave JS UI 11.12.0
+
+#### Bugfixes
+
+- Minor UI tweaks to dialogs
+- Prevent fetching Github releases when related features are disabled
+
+### Detailed changelogs
+
+- [Z-Wave JS 15.21.0](https://github.com/zwave-js/zwave-js/releases/tag/v15.21.0)
+- [Z-Wave JS UI 11.12.0](https://github.com/zwave-js/zwave-js-ui/releases/tag/v11.12.0)
+
+## 1.0.0
+
+**NOTE: It is strongly recommended to make a backup before updating to this version.**
+
+This release includes [Z-Wave JS UI](https://github.com/zwave-js/zwave-js-ui) as an optional management UI to support advanced use-cases.
+
+### Breaking changes
+
+- Version 1.0.0 of the add-on requires version 2025.12.0 or higher of Home Assistant Core.
+- Drop support for armhf, armv7 and i386 architectures
+- Remove `emulate_hardware` configuration option
+
+### Other changes
+
+- Update base image to Alpine 3.23
+
+## 0.29.1
+
+### Z-Wave JS 15.20.1
+
+#### Bugfixes
+
+- Clean up unnecessary "device config changed" repairs that could appear after updating to Z-Wave JS 15.20.0 / addon version 0.29.0 without skipping Z-Wave JS 15.20.0 / addon version 0.28.0.
+
+#### Config file changes
+
+- Add Zooz Zen57 240V XS Relay
+- Add MCO Home MH-5900 thermostat
+- Update Zooz ZEN35 configuration for firmware 1.10 and later
+- Update Zooz ZEN14 configuration for firmware 2.20
+
+### Detailed changelogs
+
+- [Z-Wave JS 15.20.0...15.20.1](https://github.com/zwave-js/zwave-js/compare/v15.20.0...v15.20.1)
+
+## 0.29.0
+
+### Z-Wave JS 15.20.0
+
+#### Features
+
+- Sound Switch CC: Reset the current tone back to none when done playing
+- Support connecting to ESPHome Z-Wave proxies with API encryption
+- Try to find Z-Wave QR code strings in longer strings
+
+#### Bugfixes
+
+- Avoid false positive detections for changed device configs after upgrading from a version before 15.19.0
+
+#### Config file changes
+
+- Update Zooz ZEN16 to support 800 series version
+
+### Detailed changelogs
+
+- [Z-Wave JS 15.19.0...15.20.0](https://github.com/zwave-js/zwave-js/compare/v15.19.0...v15.20.0)
+
+## 0.28.0
+
+### Z-Wave JS 15.19.0
+
+#### Features
+
+- Add option to force associations without checking if they are valid/allowed
+- Devices that failed to include with Security S2 are no longer interviewed
+
+#### Bugfixes
+
+- During the initial interview after inclusion, user codes are now cleared unless `queryAllUserCodes` driver option is set
+- The `ConfigurationCCDefaultReset` command now uses Supervision if supported
+- Correct log messages for `SoundSwitchCCConfigurationSet`
+- Fixed an issue where `setValue` calls with `disableOptimisticValueUpdate` would cause the next `value updated` event to have an incorrect previous value
+- Fixed an issue where some 500 series controllers could hang during an NVM backup
+
+#### Config file changes
+
+- Add missing parameter for latest VZW31-SN firmware
+- Correct manual link metadata for Inovelli VZW31-SN and VZW32-SN
+- Label endpoints of Shelly Wave Shutter
+- Remove unnecessary firmware version check from Zooz ZEN35
+- Add fingerprint for Kwikset HC620
+- Add Zooz Zen58 Low Voltage XS Relay
+- Hide VZW32-SN test parameter from production use
+- Add Aeotec ZWA050 SmokeShield for Ei Smoke Detectors
+
+### Z-Wave JS 15.18.0
+
+#### Features
+
+- Device configuration parameters can now be marked as hidden
+- Allow setting either `defaultToneId` or `defaultVolume` in Sound Switch CC
+
+#### Bugfixes
+
+- Remove overly strict ASCII event data padding validation in Entry Control CC
+- Fixed an issue where an (unexpected) "Node ID added" notification during an ongoing inclusion would cause security bootstrapping to be skipped
+- The `lastSeen` field is now restored when initializing node statistics
+- Spec compliance: use `Extended User Code Set` to control V2+ devices
+
+#### Config file changes
+
+- Omit `dimmingDuration` field for TKBHome Dimmer
+- Add Heatit Z-TRM6 DC Thermostat
+
+### Z-Wave JS 15.17.1
+
+#### Bugfixes
+
+- Fixed an error that could happen when receiving an S0 Nonce Report before the request acknowledgement
+
+### Z-Wave JS 15.17.0
+
+#### Features
+
+- Add rudimentary support for Application Status Command Class
+- Implement `refreshValues` for Window Covering CC
+
+#### Bugfixes
+
+- Add missing "Panic alert" event to "Emergency Alarm" notification
+- Fixed an issue where Basic CC values were incorrectly exposed after including a device
+- Fixed an error that could happen when receiving an S2 Nonce Report before the request acknowledgement
+- Cached user codes are now cleared when an "All user codes deleted" notification is received
+- For notification sensors operating in push mode, the notification state is now queried during the interview
+- Fixed a regression where value changes were not verified on slow devices after immediately successful supervised commands
+
+#### Config file changes
+
+- Add Shelly Wave Shutter, update Wave 1, Wave 1PM, Wave 2PM, Wave Plug S
+- Add product id `0x03b9` to Kwikset 918
+- Update documentation link for Eurotronic Comet Z
+- Add Philips DDL240X Touchscreen Deadbolt
+- Add US variant to Shelly Wave 2PM
+
+### Z-Wave JS 15.16.0
+
+#### Features
+
+- Config parameter values can now be marked as recommended and automatically be set during the interview
+- Config parameters can now be marked as destructive, allowing applications to confirm before setting them
+- Add API to enable more frequent background RSSI measurements
+
+#### Bugfixes
+
+- Battery CC reports with invalid levels are now discarded
+
+#### Config file changes
+
+- Add fingerprint to Kwikset HC-620
+- Add Zooz ZSE11 800LR
+- Add version conditionals and correct parameters for Enbrighten 55258
+- Replace wrong troubleshooting link in 700 series firmware warning template
+- Add Kwikset 918
+- Correct user code slot bit field for BE468ZP/BE469/BE469ZP
+- Add parameters 3, 40 and 84 for Enbrighten 55258, firmware version 5.51
+
+### Z-Wave JS 15.15.2
+
+#### Bugfixes
+
+- Fixes a rare issue with the cache serialization of certain values that could lead to out-of-memory crashes, often immediately or shortly after startup
+
+#### Config file changes
+
+- Add Namron 4512774 Remote Controller
+
+### Z-Wave JS 15.15.1
+
+#### Bugfixes
+
+- Fixed a warning in bundlers about an unexpected `node:net` import
+- Fixed an issue where the device class of newly joined devices would not be persisted, causing legacy secure devices not to be automatically included with encryption
+
+#### Config file changes
+
+- Update parameters for HomeSeer WS300
+- Add Zooz ZEN78 High Power Relay
+
+### Detailed changelogs
+
+- [Z-Wave JS 15.15.0...15.19.0](https://github.com/zwave-js/zwave-js/compare/v15.15.0...v15.19.0)
+
+## 0.27.0
+
+### Changes
+
+- Revert automatic reconnection when communication with adapter is lost. Home Assistant already handles this.
+
+### Detailed changelogs
+
+- [Z-Wave JS Server 3.4.0](https://github.com/zwave-js/zwave-js-server/releases/tag/3.4.0)
+
+## 0.26.0
+
+### Features
+
+- Support creating mixed LR and non-LR "multicast" groups
+
+### Bugfixes
+
+- IP based connections no longer block the process for several minutes on connection failures/timeouts
+- Disable optimistic value updates for slow device classes, like shades and gates
+- Fixed an edge case where support for EU Long Range is not inferred correctly
+- During route rebuilds, invalid and non-existing association targets are now skipped instead of failing the whole process
+
+### Detailed changelogs
+
+- [Z-Wave JS 15.15.0](https://github.com/zwave-js/zwave-js/releases/tag/v15.15.0)
+
+## 0.25.0
+
+### Features
+
+- Try re-establishing connection when communication with adapter is lost
+
+### Detailed changelogs
+
+- [Z-Wave JS Server 3.3.0](https://github.com/zwave-js/zwave-js-server/releases/tag/3.3.0)
+
+## 0.24.0
+
+### Features
+
+- Allow configuring a socket as an alternative to a device
+
+### Bugfixes
+
+- Fixed an issue where converting NVMs with unknown objects would fail due to unknown NVM section
+
+### Detailed changelogs
+
+- [Z-Wave JS 15.14.0](https://github.com/zwave-js/zwave-js/releases/tag/v15.14.0)
+
+## 0.23.0
+
+### Features
+
+- Support checking for all firmware updates at once, and support detecting devices unknown to the firmware update service
+
+### Bugfixes
+
+- Fixed an edge case preventing the migration of some controllers
+- Clean up Battery "isLow" values that are no longer updated by the Z-Wave JS driver
+
+### Config file changes
+
+- Added support for Zooz ZEN75
+- Updated Inovelli VZW32-SN device support to match latest firmware
+
+### Detailed changelogs
+
+- [Z-Wave JS 15.13.0](https://github.com/zwave-js/zwave-js/releases/tag/v15.13.0)
+
+## 0.22.0
+
+### Features
+
+- Firmware updates that fail due to an XMODEM communication error are now retried automatically, reducing the risk to get stuck in bootloader until a new firmware is flashed (#8086)
+
+### Bugfixes
+
+- Fixes an issue where the controller would indefinitely be considered as recovering from a jammed state, preventing commands from being re-transmitted (#8052)
+- Fixed an issue where the key up event would be force-emitted too early on legacy devices that incorrectly report not to support the "slow refresh" capability (#8087)
+- Canceling a "replace failed node" operation no longer prevents other inclusion/exclusion operations from being started (#8084)
+
+### Config file changes
+
+- Add HomeSeer WS300 (#8074)
+
+### Detailed changelogs
+
+- [Z-Wave JS 15.12.0](https://github.com/zwave-js/zwave-js/releases/tag/v15.12.0)
+
+## 0.21.0
+
+### Features
+
+- Z-Wave JS: Add support for defining Scene labels in config files
+- Z-Wave JS: Disable SmartStart provisioning entries after 5 failed inclusion attempts
+
+### Bug fixes
+
+- Z-Wave JS: Fixed an issue where Aeotec Z-Stick 5 would become unresponsive during NVM backup
+- Z-Wave JS: Fixed firmware update progress jumping back and forth
+- Z-Wave JS: Fixed incorrect long-term averaging of RSSI values
+- Z-Wave JS: Ensure failures during NVM migration are surfaced to the application
+
+### Config file changes
+
+- Prepare Inovelli VZW31-SN for future firmware upgrade
+- Add productID `0x0111` to Fakro AMZ Solar awning
+- Add ECO-DIM.07 800 series version
+- Update Aeotec Trisensor 8 to firmware 2.8.4
+- Remove non-existent parameter 107 for Shelly Wave Plus S
+- Fix typo in Shelly dimmer output label
+
+### Detailed changelogs
+
+- [Z-Wave JS 15.11.0](https://github.com/zwave-js/zwave-js/releases/tag/v15.11.0)
+
+## 0.20.0
+
+### Features
+
+- Z-Wave JS Server: Bump schema to 44
+- Z-Wave JS Server: Support OTW updates through the FW update service
+
+### Detailed changelogs
+
+- [Z-Wave JS Server 3.2.1](https://github.com/zwave-js/zwave-js-server/releases/tag/3.2.1)
+- [Z-Wave JS Server 3.2.0](https://github.com/zwave-js/zwave-js-server/releases/tag/3.2.0)
+
+## 0.19.0
+
+### Features
+
+- Z-Wave JS: Convert Battery CC `isLow` value to a notification
+- Z-Wave JS: Removed several unnecessary Indicator CC values and fixed several remaining ones
+
+### Bug fixes
+
+- Z-Wave JS: Use configured RF region as fallback for firmware update checks on older controllers
+- Z-Wave JS: When turning on a Multilevel Switch with supervision, the actual value is now queried immediately instead of 5s later
+
+### Config file changes
+
+- Add fingerprint to FireAngel ZHT-630, add FireAngel ZST-630
+- Remove unlock mapping for Schlage lock FE599
+- Add Fantem FT117 range extender
+- Add Zooz ZEN35
+- Remove proprietary RGB functionality for ZWA-2
+- Update label and description for ZWA-2
+- Add missing parameter 117 (Reboot) on Shelly Wave Plug S EU (QNPL-0A112)
+
+### Detailed changelogs
+
+- [Z-Wave JS 15.10.0](https://github.com/zwave-js/zwave-js/releases/tag/v15.10.0)
+
 ## 0.18.0
 
 ### Features
@@ -83,7 +975,6 @@
 - Update Inovelli VZW31-SN to FW 1.04
 - Add param 29 (load sense) to HomePro ZDP100
 - Add Yale YDM3109A Smart Lock
-
 
 ### Detailed changelogs
 

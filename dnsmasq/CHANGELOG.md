@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.2.0
+
+- Update base image to Alpine 3.24 (with dnsmasq v2.92)
+- Publish app to GHCR
+
+## 2.1.0
+
+- Added option for configuring TXT and PTR records
+
+## 2.0.0
+
+- Update base image to Alpine 3.23 (with dnsmasq v2.91)
+- Drop unsupported architectures
+- Remove advanced flag in the app config
+
 ## 1.8.1
 
 - Fix config bug of cache_size option

@@ -1,10 +1,6 @@
 ---
-# yamllint disable rule:truthy
+# yamllint disable rule:comments rule:line-length rule:truthy
 name: Lint
-
-env:
-  HADOLINT_VERSION: v1.17.2
-  SHELLCHECK_OPTS: -e SC1008 -s bash
 
 on:
   pull_request:
@@ -12,31 +8,33 @@ on:
   push:
     branches: ["master"]
 
+permissions:
+  contents: read
+
 jobs:
   hadolint:
     runs-on: ubuntu-latest
     name: hadolint
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v4.2.2
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Run linter
-        id: changed_files
-        run: |
-          shopt -s globstar
-          for dockerfile in **/Dockerfile; do
-            echo "Linting: $dockerfile"
-            docker run --rm -i \
-              -v $(pwd)/.hadolint.yaml:/.hadolint.yaml:ro \
-              hadolint/hadolint:${{ env.HADOLINT_VERSION }} < "$dockerfile"
-          done
+        uses: hadolint/hadolint-action@v3.5.0
+        with:
+          recursive: true
+          config: .hadolint.yaml
 
   yamllint:
     runs-on: ubuntu-latest
     name: YAMLLint
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v4.2.2
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Run YAMLLint
         uses: frenck/action-yamllint@v1.5
@@ -46,16 +44,19 @@ jobs:
     name: ShellCheck
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v4.2.2
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Run linter
         uses: ludeeus/action-shellcheck@2.0.0
+        env:
+          SHELLCHECK_OPTS: -e SC1008 -s bash -x
         with:
           # Names of scripts with custom shebangs that the action would not
           # discover on its own:
           additional_files: >-
             check_certificate_renewal
-            cpcd-config-up
             discovery
             finish
             lock-tables-for-backup
@@ -66,5 +67,3 @@ jobs:
             universal-silabs-flasher-up
             unlock-tables-for-backup
             vlc-discovery
-          ignore_paths: >-
-            google_assistant

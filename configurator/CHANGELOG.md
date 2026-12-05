@@ -1,5 +1,34 @@
 # Changelog
 
+## 6.3.1
+
+- Stop calling the Core API from the health check @kleinc80 (#11)
+- Update home-assistant/base image to 3.24-2026.11.0 @[renovate[bot]](https://github.com/apps/renovate) (#12)
+- Update home-assistant/base image to 3.24-2026.10.3 @[renovate[bot]](https://github.com/apps/renovate) (#8)
+- Drop "dependency" from Renovate PR titles for Dockerfile ARGs @sairon (#6)
+
+## 6.3.0
+
+- Use a 5s startup healthcheck interval
+- Update hass-configurator to v0.7.0
+- Update the base image to latest patch release
+- Publish app to GHCR
+
+## 6.2.0
+
+- Add a `log_level` option; set it to `warning` to stop logging every web request, including the Docker health check
+
+## 6.1.0
+
+- Migrate to the new `all_app_configs` folder mapping name introduced in Home Assistant Supervisor
+- Update base image to 3.24-2026.06.1
+
+## 6.0.0
+
+- Update hass-configurator to 0.6.0 (see [changelog](https://github.com/danielperna84/hass-configurator/releases/tag/0.6.0) for details)
+- Update base image to Alpine 3.23
+- Drop unsupported architectures
+
 ## 5.8.0
 
 - Update base image to Alpine 3.19

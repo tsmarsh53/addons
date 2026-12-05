@@ -1,16 +1,16 @@
-# Home Assistant Add-on: Piper
+# Home Assistant App: Piper
 
 ## Installation
 
-Follow these steps to get the add-on installed on your system:
+Follow these steps to get the app installed on your system:
 
-1. Navigate in your Home Assistant frontend to **Settings** -> **Add-ons** -> **Add-on store**.
-2. Find the "Piper" add-on and click it.
+1. In Home Assistant, go to **Settings** > **Apps** > **Install app**.
+2. Find the "Piper" app and click it.
 3. Click on the "INSTALL" button.
 
 ## How to use
 
-After this add-on is installed and running, it will be automatically discovered
+After this app is installed and running, it will be automatically discovered
 by the Wyoming integration in Home Assistant. To finish the setup,
 click the following my button:
 
@@ -22,12 +22,52 @@ for more information.
 
 ## Configuration
 
+### Option: `backend`
+
+The text-to-speech engine to use.
+
+- `piper` (the default) is fast, runs well on a Raspberry Pi, and uses the
+  voices listed under the `voice` option below.
+- `omnivoice` is **experimental**. It is considerably higher quality, supports
+  many more languages, and can clone a voice from a short recording, but it is
+  much slower and really needs a desktop or server CPU. It will run on
+  `aarch64`, with a warning, but expect it to be impractically slow there.
+
+OmniVoice is not part of the app image. Selecting it downloads it, along with a
+model of several GB, the first time the app starts, so it can take a long time
+before the app becomes available in Home Assistant. Later starts reuse the
+download.
+
+The two backends have separate voices. Switching backends changes the list of
+voices the app advertises, so reload the Wyoming integration for Piper
+afterwards.
+
+### Option: `enable_japanese` / `enable_thai`
+
+Japanese and Thai voices need an extra phonemizer that is not part of the app
+image, because it is large and most installs do not need it. Turning the option
+on downloads it the first time the app starts (around 350 MB for Japanese,
+390 MB for Thai), so that start takes noticeably longer than usual. Later starts
+reuse the download.
+
+While an option is off, its voices are not offered to Home Assistant at all, so
+they will not appear in the Wyoming integration's voice list. Reload that
+integration after turning one on. If the app's own `voice` option is set to a
+Japanese or Thai voice without its option turned on, the app stops at startup
+and says which one to enable.
+
+### Option: `omnivoice_steps`
+
+Number of decode steps used by the `omnivoice` backend. Fewer steps are faster,
+more steps sound better; the default of 32 is a safe choice, and values as low
+as 10 still sound clean. Ignored by the `piper` backend.
+
 ### Option: `voice`
 
 [Listen to voice samples](https://rhasspy.github.io/piper-samples/)
 
 Name of the Piper voice to use, such as `en_US-lessac-medium` (the default).
-Voice models are automatically downloaded from https://huggingface.co/rhasspy/piper-voices/tree/v1.0.0
+Voice models are automatically downloaded from https://huggingface.co/rhasspy/piper-voices/tree/main
 
 Voices are named according to the following scheme: `<language>_<REGION>-<name>-<quality>`
 The `<name>` portion comes from the dataset used to train the voice or the speaker's name if it was provided.
@@ -59,32 +99,74 @@ Controls the variability of audio by adding noise during audio generation. The e
 
 Controls the variability of speaking cadence (phoneme widths). The effect highly depends on the voice itself, but in general a value of 0 removes variability and values above 1 produce extreme stutters and pauses.
 
-### Option: `max_piper_procs`
+### Option: `sentence_silence`
 
-Number of Piper processes to run simultaneously (default is 1). Each Piper process loads a single voice model into RAM, so using multiple voices at the same time requires:
-
-- Starting/stopping Piper processes as voices are used, or
-- Running more Piper processes
-
-This add-on will start a Piper process for each requested voice up to `max_piper_procs`. After that, the least recently used voice will be stopped.
-Increase `max_piper_procs` if you need to quickly switch between multiple voices, but beware that this will increase RAM usage by the add-on.
+Adds the given number of seconds of silence after every sentence.
 
 ### Option: `update_voices`
 
-Download the list of new voices automatically every time the add-on starts. You must also reload the Wyoming integration for Piper in Home Assistant to see new voices.
-
-### Option: `streaming`
-
-Enable support for streaming audio. This breaks apart text at sentence boundaries and streams the audio as its being produced. Requires at least HA 2025.7.
+Download the list of new voices automatically every time the app starts. You must also reload the Wyoming integration for Piper in Home Assistant to see new voices.
 
 ### Option: `debug_logging`
 
-Print DEBUG level messages to the add-on's log.
+Print DEBUG level messages to the app's log.
+
+## Web Interface
+
+The app has a small web interface for managing voices, reachable with the "Open
+Web UI" button on the app page. It is served through Home Assistant ingress, so
+using it means going through Home Assistant and being an administrator. Its port
+is not published, and it only answers Home Assistant's ingress proxy — other
+apps on the same machine are refused.
+
+It has two sections:
+
+- **Piper** — upload and delete custom Piper voices (a `<voice>.onnx` model plus
+  its `<voice>.onnx.json` config).
+- **OmniVoice** — upload a reference recording (a WAV file) and its transcript
+  to create a cloning voice.
+
+The app picks up added and removed voices on its own, but Home Assistant caches
+the voice list, so **reload the Wyoming integration for Piper** for a new voice
+to show up there.
+
+Voices in `/share/piper` are listed but cannot be deleted from the web
+interface, because that directory is mounted read-only. Delete those files
+directly instead.
+
+Uploaded voices are saved in `/data/uploaded_voices` and included in the app's
+backups, since they exist nowhere else. Everything that can be downloaded again
+is left out: voices from Piper's catalog (kept in `/data/downloads`), the
+OmniVoice model weights and the downloads for the Japanese and Thai options.
+After a restore, catalog voices are downloaded again when they are first used.
+
+Earlier versions of the app kept both kinds of voice directly in `/data`. The
+first time this version starts, it sorts them: a voice whose files are byte for
+byte the catalog's moves to `/data/downloads`, and every other voice moves to
+`/data/uploaded_voices`. So a voice of your own that reuses a catalog name — a
+fine-tune exported as `en_US-lessac-medium.onnx`, say — stays in backups and is
+used instead of the catalog voice.
 
 ## Custom Voices
 
-Add custom voice files to the `/share/piper` directory. Each custom voice must include a model file (`<voice>.onnx`) and config file (`<voice>.onnx.json`).
+Add custom voice files to the `/share/piper` directory, or upload them through
+the web interface. Each custom voice must include a model file (`<voice>.onnx`)
+and config file (`<voice>.onnx.json`).
 See the [training guide](https://github.com/rhasspy/piper/blob/master/TRAINING.md) for details on how to train and export a custom voice.
+
+## Custom OmniVoice Voices
+
+The `omnivoice` backend uses its own voices, which are not Piper voice models.
+They live in `/data/omnivoice_voices` inside the app, organized as
+`<language>/<voice_name>/`, and are managed through the **OmniVoice** section of
+the web interface. Each voice is a reference recording (`ref.wav`) plus its
+transcript (`ref.txt`), which OmniVoice clones.
+
+A `default` voice is always available for every supported language and uses
+OmniVoice's built-in speaker, so cloning voices are optional.
+
+These voices are included in app backups. The downloaded OmniVoice model is not,
+since it is several GB and is re-downloaded when needed.
 
 ## Support
 
@@ -98,8 +180,8 @@ You have several options to get them answered:
 
 In case you've found an bug, please [open an issue on our GitHub][issue].
 
-[discord]: https://discord.gg/c5DvZ4e
+[discord]: https://www.home-assistant.io/join-chat
 [forum]: https://community.home-assistant.io
-[issue]: https://github.com/home-assistant/addons/issues
+[issue]: https://github.com/home-assistant/app-piper/issues
 [reddit]: https://reddit.com/r/homeassistant
 [repository]: https://github.com/hassio-addons/repository

@@ -1,18 +1,18 @@
-# Home Assistant Add-on: Git pull
+# Home Assistant App: Git pull
 
 ## Installation
 
-Follow these steps to get the add-on installed on your system:
+Follow these steps to get the app (formerly known as add-on) installed on your system:
 
-1. Navigate in your Home Assistant frontend to **Settings** -> **Add-ons** -> **Add-on store**.
-2. Find the "Git pull" add-on and click it.
+1. In Home Assistant, go to **Settings** > **Apps** > **Install app**.
+2. Find the "Git pull" app and click it.
 3. Click on the "INSTALL" button.
 
 ## WARNING
 
-The risk of complete loss is possible. Prior to starting this add-on, ensure a copy
-of your Home Assistant configuration files exists in the Github repository. Otherwise, 
-your local machine configuration folder will be overwritten with an empty configuration 
+The risk of complete loss is possible. Prior to starting this app, ensure a copy
+of your Home Assistant configuration files exists in the Github repository. Otherwise,
+your local machine configuration folder will be overwritten with an empty configuration
 folder and you will need to restore from a backup.
 
 ## How to use
@@ -21,28 +21,28 @@ In the configuration section, set the repository field to your repository's
 clone URL and check if any other fields need to be customized to work with
 your repository. Next,
 
-1. Start the add-on.
-2. Check the add-on log output to see the result.
+1. Start the app.
+2. Check the app log output to see the result.
 
-If the log doesn't end with an error, the add-on has successfully
+If the log doesn't end with an error, the app has successfully
 accessed your git repository. Examples of logs you might see if
 there were no errors are: `[Info] Nothing has changed.`,
 `[Info] Something has changed, checking Home-Assistant config...`,
 or `[Info] Local configuration has changed. Restart required.`.
 
-If you made it this far, you might want to let the add-on automatically
+If you made it this far, you might want to let the app automatically
 check for updates by setting the `active` field (a subfield of `repeat`)
 to `true` and turning on "Start on boot."
 
 ## Configuration
 
-Add-on configuration:
+App configuration:
 
 ```yaml
 git_branch: master
 git_command: pull
 git_remote: origin
-git_prune: 'false'
+git_prune: "false"
 repository: https://example.com/my_configs.git
 auto_restart: false
 restart_ignore:
@@ -52,8 +52,8 @@ restart_ignore:
 repeat:
   active: false
   interval: 300
-deployment_user: ''
-deployment_password: ''
+deployment_user: ""
+deployment_password: ""
 deployment_key:
   - "-----BEGIN RSA PRIVATE KEY-----"
   - MIIEowIBAAKCAQEAv3hUrCvqGZKpXQ5ofxTOuH6pYSOZDsCqPqmaGBdUzBFgauQM
@@ -71,7 +71,7 @@ Name of the tracked repository. Leave this as `origin` if you are unsure.
 
 ### Option: `git_prune` (required)
 
-`true`/`false`: If set to true, the add-on will clean-up branches that are deleted on the remote repository, but still have cached entries on the local machine. Leave this as `false` if you are unsure.
+`true`/`false`: If set to true, the app will clean-up branches that are deleted on the remote repository, but still have cached entries on the local machine. Leave this as `false` if you are unsure.
 
 ### Option: `git_branch` (required)
 
@@ -82,11 +82,11 @@ Branch name of the Git repo. If left empty, the currently checked out branch wil
 `pull`/`reset`: Command to run. Leave this as `pull` if you are unsure.
 
 - `pull`
-  
+
   - Incorporates changes from a remote repository into the current branch. Will preserve any local changes to tracked files.
 
 - `reset`
-  
+
   - Will execute `git reset --hard` and overwrite any local changes to tracked files and update from the remote repository. **Warning**: Using `reset` WILL overwrite changes to tracked files. You can list all tracked files with this command: `git ls-tree -r master --name-only`.
 
 ### Option: `repository` (required)
@@ -103,7 +103,7 @@ When `auto_restart` is enabled, changes to these files will not make HA restart.
 
 ### Option group: `repeat`
 
-The following options are for the option group: `repeat` and configure the Git pull add-on to poll the repository for updates periodically automatically.
+The following options are for the option group: `repeat` and configure the Git pull app to poll the repository for updates periodically automatically.
 
 #### Option: `repeat.active` (required)
 
@@ -119,7 +119,7 @@ Username to use when authenticating to a repository with a username and password
 
 ### Option: `deployment_password` (optional)
 
-Password to use when authenticating to a repository.  Ignored if `deployment_user` is not set.
+Password to use when authenticating to a repository. Ignored if `deployment_user` is not set.
 
 ### Option: `deployment_key` (optional)
 
@@ -129,12 +129,13 @@ A private SSH key that will be used for communication during Git operations. Thi
 
 The key protocol. Default is `rsa`. Valid protocols are:
 
-- dsa
 - ecdsa
 - ed25519
 - rsa
 
 The protocol is typically known by the suffix of the private key --e.g., a key file named `id_rsa` will be a private key using `rsa` protocol.
+
+**Note**: `dsa` keys do not work since version 8.0.0 of the app. The OpenSSH client shipped with it no longer supports DSA. Replace a `dsa` key with an `ed25519` key.
 
 ## Support
 
@@ -148,8 +149,8 @@ You have several options to get them answered:
 
 In case you've found a bug, please [open an issue on our GitHub][issue].
 
-[discord]: https://discord.gg/c5DvZ4e
+[discord]: https://www.home-assistant.io/join-chat
 [forum]: https://community.home-assistant.io
-[issue]: https://github.com/home-assistant/addons/issues
+[issue]: https://github.com/home-assistant/app-git-pull/issues
 [reddit]: https://reddit.com/r/homeassistant
 [repository]: https://github.com/hassio-addons/repository

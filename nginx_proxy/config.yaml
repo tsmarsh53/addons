@@ -1,27 +1,25 @@
----
-version: 3.13.0
+version: 4.5.3
 hassio_api: true
 slug: nginx_proxy
 name: NGINX Home Assistant SSL proxy
 description: An SSL/TLS proxy
-url: https://github.com/home-assistant/addons/tree/master/nginx_proxy
+url: https://github.com/home-assistant/app-nginx-proxy
 arch:
-  - armhf
-  - armv7
-  - aarch64
-  - amd64
-  - i386
-image: homeassistant/{arch}-addon-nginx_proxy
+- aarch64
+- amd64
+image: ghcr.io/home-assistant/app-nginx-proxy
 init: false
 map:
-  - ssl
-  - share
+- ssl
+- share
 options:
   domain: null
   hsts: max-age=31536000; includeSubDomains
   certfile: fullchain.pem
   keyfile: privkey.pem
   cloudflare: false
+  use_ssl_backend: false
+  client_max_body_size_megabytes: 1
   customize:
     active: false
     default: nginx_proxy_default*.conf
@@ -29,6 +27,7 @@ options:
   real_ip_from: []
 ports:
   443/tcp: 443
+  443/udp: null
   80/tcp: null
 schema:
   domain: str
@@ -36,9 +35,11 @@ schema:
   certfile: str
   keyfile: str
   cloudflare: bool
+  use_ssl_backend: bool
+  client_max_body_size_megabytes: int(0,)
   customize:
     active: bool
     default: str
     servers: str
   real_ip_from:
-    - str
+  - str

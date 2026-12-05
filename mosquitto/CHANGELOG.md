@@ -1,5 +1,41 @@
 # Changelog
 
+## 7.1.3
+
+- Stop building libwebsockets
+- Update base image to trixie-2026.10.1
+- Replace watchdog with Docker HEALTHCHECK
+- Publish app to GHCR
+
+## 7.1.2
+
+- Fix handling of WebSocket data frames with an empty payload in the built-in WebSocket listener ([eclipse-mosquitto/mosquitto#3704](https://github.com/eclipse-mosquitto/mosquitto/issues/3704))
+
+## 7.1.1
+
+- Fix nil pointer dereference panic in go-auth ttlcache ACL check ([#4606](https://github.com/home-assistant/addons/issues/4606), [#4655](https://github.com/home-assistant/addons/issues/4655))
+
+## 7.1.0
+
+- Add `log_dest` and `log_type` configuration options
+
+## 7.0.1
+
+- Fix regression where clients with `/` in their client id (e.g. `govee2mqtt`) were rejected with "ACL denying access to client with dangerous client id" after the mosquitto 2.1 upgrade ([#4564](https://github.com/home-assistant/addons/issues/4564))
+
+## 7.0.0
+
+- Remove unsupported architectures (armhf, armv7, i386)
+- Update base image to Debian 13 (trixie)
+- Update mosquitto to 2.1.2, see [Mosquitto changelog](https://mosquitto.org/ChangeLog.txt) for the list of changes
+- Update libwebsockets to 4.5.8
+- Update mosquitto-go-auth to 3.0.0
+- Fix Home Assistant mqtt service (de)registration in init scripts
+
+## 6.5.2
+
+- Update mosquitto to version 2.0.22
+
 ## 6.5.1
 
 - Update mosquitto to version 2.0.21

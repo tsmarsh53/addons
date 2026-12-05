@@ -1,5 +1,75 @@
 # Changelog
 
+## 10.6.0
+
+This release updates OpenSSH to 10.3_p1-r2, which fixes a password authentication bypass in the SSH server ([see OpenSSH release notes](https://www.openssh.org/releasenotes.html#10.6p2)). Note that the issue should not be exploitable with the default setup of this app, even when password authentication is enabled.
+
+- Update base image to 3.24-2026.10.3
+- Enable screen reader mode in the web terminal
+- Update home-assistant/cli to v5.6.0
+- Publish app to GHCR
+
+## 10.5.0
+
+- Update Home Assistant CLI to 5.5.0
+- Rename the `/addons` and `/addon_configs` bind mounts to `/local_apps` and `/app_configs` to match Home Assistant's app terminology.
+
+## 10.4.0
+
+- Update to Alpine 3.24
+- Update Home Assistant CLI to 5.3.1
+
+## 10.3.0
+
+- Update Home Assistant CLI to 5.2.0
+
+## 10.2.0
+
+- Update Home Assistant CLI to 5.1.0
+- Update base image to 3.23-2026.04.0
+
+## 10.1.0
+
+- Update Home Assistant CLI to 5.0.0
+- Update base image to 3.23-2026.03.1
+
+## 10.0.2
+
+- Remove advanced flag in the app config
+
+## 10.0.1
+
+- Fix default shell
+
+## 10.0.0
+
+- Upgrade to Alpine 3.23
+- Upgrade Home Assistant CLI to 4.46.0
+- Use ttyd from Alpine package repository
+
+## 9.22.0
+
+- Upgrade Home Assistant CLI to 4.45.0
+
+## 9.21.0
+
+- Remove support for armhf, armv7, and i386 architectures
+- Upgrade Home Assistant CLI to 4.44.0
+
+## 9.20.1
+
+- Fix default shell
+
+## 9.20.0
+
+- Upgrade Home Assistant CLI to 4.41.0
+- Upgrade to Alpine Linux 3.22
+- Upgrade libwebsockets to 4.4.1
+
+## 9.19.0
+
+- Disable keyboard interactive authentication method if keys are used
+
 ## 9.18.0
 
 - Upgrade Home Assistant CLI to 4.39.0

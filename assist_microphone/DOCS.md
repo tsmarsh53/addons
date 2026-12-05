@@ -4,7 +4,7 @@ Use [Assist](https://www.home-assistant.io/voice_control/) voice assistant with 
 
 ## How to use
 
-After this add-on is installed and running, it will be automatically discovered
+After this app (formerly known as add-on) is installed and running, it will be automatically discovered
 by the Wyoming integration in Home Assistant. To finish the setup,
 click the following my button:
 
@@ -72,7 +72,7 @@ You have several options to get them answered:
 
 In case you've found an bug, please [open an issue on our GitHub][issue].
 
-[discord]: https://discord.gg/c5DvZ4e
+[discord]: https://www.home-assistant.io/join-chat
 [forum]: https://community.home-assistant.io
 [issue]: https://github.com/home-assistant/addons/issues
 [reddit]: https://reddit.com/r/homeassistant

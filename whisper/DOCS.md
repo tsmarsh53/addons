@@ -1,16 +1,22 @@
-# Home Assistant Add-on: Whisper
+# Home Assistant App: Whisper
 
 ## Installation
 
-Follow these steps to get the add-on installed on your system:
+Follow these steps to get the app installed on your system:
 
-1. Navigate in your Home Assistant frontend to **Settings** -> **Add-ons** -> **Add-on store**.
-2. Find the "Whisper" add-on and click it.
+1. In Home Assistant, go to **Settings** > **Apps** > **Install app**.
+2. Find the "Whisper" app and click it.
 3. Click on the "INSTALL" button.
+
+On x86-64, the app needs a CPU with x86-64-v2 (SSE4.2 and POPCNT, among
+others), which most CPUs made since about 2010 have. If Home Assistant runs in a
+virtual machine, its CPU type has to pass these through: in Proxmox, a CPU type
+of `kvm64` hides them, so choose `host` (or `x86-64-v2-AES` or newer) instead.
+Otherwise the app stops at startup, and its log lists the missing features.
 
 ## How to use
 
-After this add-on is installed and running, it will be automatically discovered
+After this app is installed and running, it will be automatically discovered
 by the Wyoming integration in Home Assistant. To finish the setup,
 click the following my button:
 
@@ -24,7 +30,7 @@ for more information.
 
 ### Option: `language`
 
-Default language for the add-on. In Home Assist 2023.8+, multiple languages can be used simultaneously by different [Assist pipelines](https://www.home-assistant.io/voice_control/voice_remote_local_assistant/).
+Default language for the app. In Home Assist 2023.8+, multiple languages can be used simultaneously by different [Assist pipelines](https://www.home-assistant.io/voice_control/voice_remote_local_assistant/).
 
 If you select "auto", the model will run **much** slower but will auto-detect the spoken language.
 
@@ -36,7 +42,7 @@ If you select "auto", the model will run **much** slower but will auto-detect th
 
 Whisper model that will be used for transcription. Choose `custom` to use the model name in `custom_model`, which may be a HuggingFace model ID like "Systran/faster-distil-whisper-small.en".
 
-The default model is `auto`, which selects `tiny-int8` for ARM devices like the Raspberry Pi 4 and `base-int8` otherwise.
+The default model is "auto", which selects `tiny-int8` for ARM devices like the Raspberry Pi 4 and `base-int8` otherwise, for the languages that use Whisper (see [Recommendations](#recommendations) for the ones that use other models).
 Compressed models (`int8`) are slightly less accurate than their counterparts, but smaller and faster. [Distilled](https://github.com/huggingface/distil-whisper) models are not compressed, but are faster and smaller than their non-distilled counterparts.
 
 Available models:
@@ -66,23 +72,18 @@ Available models:
 
 ### Option: `custom_model`
 
-Path to a converted model directory, or a CTranslate2-converted Whisper model ID from the HuggingFace Hub like "Systran/faster-distil-whisper-small.en". 
+Path to a converted model directory, or a CTranslate2-converted Whisper model ID from the HuggingFace Hub like "Systran/faster-distil-whisper-small.en".
 
 If `custom_model_type` is set to `transformers`, a HuggingFace transformers Whisper model ID from HuggingFace like "openai/whisper-tiny.en" must be used.
 
-To use a local custom Whisper model, first create a `models` subdirectory in the add-on's configuration directory if it does not already exist. Then copy your model directory into:
+To use a local custom Whisper model, first create a `models` subdirectory in the app's configuration directory if it does not already exist. Then copy your model directory into:
 `/addon_configs/core_whisper/models/<your-model-dir>`.
 Then, set the `custom_model` path to:
 `/config/models/<your-model-dir>`. For a local model, the path must start with `/config/models/`, as this is how the add-on accesses your Home Assistant configuration directory through the container's mounted volume.
 
 ### Option: `custom_model_type`
 
-Either `faster-whisper` (the default) or `transformers`.
-
-When set to `transformers`, the `custom_model` option must be a HuggingFace transformers-based Whisper model like "openai/whisper-tiny.en".
-
-**Note:** Initial prompt is currently not supported for transformers-based models.
-
+Determines which speech-to-text backend to use for `custom_model` if `stt_library` is set to "auto".
 
 ### Option: `beam_size`
 
@@ -96,10 +97,137 @@ Increasing the beam size will increase accuracy at the cost of performance.
 Description of audio that can help Whisper transcribe unusual words better.
 See [this discussion](https://github.com/openai/whisper/discussions/963) for an example.
 
+Only the Whisper backends (`faster-whisper` and `transformers`) use it. The
+parakeet, Canary, GigaAM, LT_ausys and SenseVoice models ignore it, so for a
+language that `stt_library` = "auto" sends to one of them, set `stt_library` to
+`faster-whisper` to keep using it.
+
+### Option: `stt_library`
+
+Speech-to-text backend library to use:
+
+- `auto` - select the best backend based on language/hardware
+- `faster-whisper` - force [faster whisper][faster-whisper] backend
+- `sherpa` - force [sherpa onnx][sherpa-onnx] backend (parakeet, or the Kroko streaming models with `sherpa_streaming`)
+- `transformers` - force [HuggingFace transformers][transformers] backend
+- `onnx-asr` - force [onnx asr][onnx-asr] backend
+- `funasr` - force [funasr][] backend
+
+**Note**: When `custom_model` is set, then `custom_model_type` will override `stt_library` when set to "auto".
+
+### Option: `whisper_task`
+
+Task to perform with the model:
+
+- `transcribe` - transcribe audio in the spoken language (default)
+- `translate` - translate the spoken audio into English
+
+### Option: `sherpa_streaming`
+
+Use streaming models with the `sherpa` backend: they transcribe while you are
+still speaking, so the text is ready sooner after you stop.
+
+With `stt_library` = "auto" this applies to English, German and Spanish, which
+switch from parakeet to the Kroko streaming model for their language. Other
+languages keep their usual model.
+
+### Option: `vad_clip`
+
+Use voice activity detection (VAD) to clip silence from audio before transcription. This is disabled by default.
+
+This is mainly a latency win for silence-heavy audio with length-proportional batch backends like `sherpa` and `funasr`; streaming backends are unaffected.
+
+### Option: `local_files_only`
+
+Only use models that have already been downloaded, and never check online for
+updates.
+
+Leave this off the first time you use a model so it can download. Once your
+models are downloaded, turn it on to keep the add-on fully offline — it will skip
+the online update check on every request, which also speeds up startup.
+
+If you turn this on before a model has been downloaded, transcription will fail
+until you disable it again (or switch to a model you already have).
+
 ## Backups
 
 Whisper model files can be large, so they are automatically excluded from backups and re-downloaded on restore for remote models.
 After restoring a backup with a local custom Whisper model, manually copy your model directory again.
+
+## Recommendations
+
+A few starting points by language and priority. With `stt_library` = "auto" the
+add-on selects a backend/model based on your `language` and hardware:
+
+- **English** (`en`) → the parakeet model via the sherpa backend.
+  `sherpa_streaming` swaps it for a streaming Kroko model.
+- **German, Spanish, Hungarian, Italian, Dutch, Polish, Portuguese, Romanian**
+  (`de`, `es`, `hu`, `it`, `nl`, `pl`, `pt`, `ro`) → the multilingual parakeet v3
+  model via the sherpa backend. On short commands it was far more accurate than
+  the Whisper models it replaces (German: 5% of words wrong, against 22% for
+  `base-int8`) and much faster (about 0.5 s per command on a Raspberry Pi 5,
+  against 3.5 s for `tiny-int8`). With `sherpa_streaming`, German and Spanish use
+  their Kroko streaming models instead.
+- **Bulgarian, Slovak** (`bg`, `sk`) → the Canary model via the onnx-asr backend
+  on devices with at least 5 GB of memory (it uses about 1.8 GB), otherwise
+  parakeet v3.
+- **Chinese, Cantonese, Japanese, Korean** (`zh`, `yue`, `ja`, `ko`) → the
+  SenseVoice model via the funasr backend. It is non-autoregressive and notably
+  faster than Whisper while handling these languages well (locale codes like
+  `zh-CN`/`zh-TW`/`zh-HK` are mapped automatically).
+- **Russian** (`ru`) → the GigaAM model via the onnx-asr backend.
+- **Lithuanian** (`lt`) → the LT_ausys model via the onnx-asr backend.
+- **Everything else** → faster-whisper.
+
+The models other than Whisper are larger downloads (about 650 MB for parakeet,
+1 GB for Canary) and do not use `initial_prompt`.
+
+Two tips for non-English use:
+
+- Set `language` to your explicit language code. Leaving it as "auto" works but is
+  **much** slower, since the model has to detect the language on every request.
+- To get English text out of non-English speech, set `whisper_task` = "translate".
+  This applies to the Whisper backends (not parakeet/sherpa, Canary, SenseVoice,
+  GigaAM, or LT_ausys).
+
+- English
+  - Balanced
+    - `language` = "en"
+    - `model` = "auto"
+    - `stt_library` = "auto"
+    - `sherpa_streaming` = false
+  - Fast
+    - `language` = "en"
+    - `model` = "auto"
+    - `stt_library` = "auto"
+    - `sherpa_streaming` = true
+  - Accurate
+    - `language` = "en"
+    - `model` = "custom"
+    - `stt_library` = "onnx-asr"
+    - `custom_model` = "istupakov/canary-1b-v2-onnx"
+- Chinese / Cantonese / Japanese / Korean
+  - Balanced (recommended)
+    - `language` = "zh", "yue", "ja", or "ko"
+    - `model` = "auto"
+    - `stt_library` = "auto"
+      (selects the SenseVoice model via funasr — fast and accurate for
+      these languages)
+- Non-English (other languages)
+  - Balanced
+    - `language` = your language code (e.g. "de", "fr")
+    - `model` = "auto"
+    - `stt_library` = "auto"
+  - Fast
+    - `language` = your language code
+    - `model` = "base-int8" (or "small-int8" if your CPU allows)
+    - `stt_library` = "faster-whisper"
+  - Accurate
+    - `language` = your language code
+    - `model` = "custom"
+    - `stt_library` = "onnx-asr"
+    - `custom_model` = "istupakov/canary-1b-v2-onnx"
+      (~25 European languages; needs a capable CPU, not a Raspberry Pi)
 
 ## Support
 
@@ -113,8 +241,13 @@ You have several options to get them answered:
 
 In case you've found an bug, please [open an issue on our GitHub][issue].
 
-[discord]: https://discord.gg/c5DvZ4e
+[discord]: https://www.home-assistant.io/join-chat
 [forum]: https://community.home-assistant.io
-[issue]: https://github.com/home-assistant/addons/issues
+[issue]: https://github.com/home-assistant/app-whisper/issues
 [reddit]: https://reddit.com/r/homeassistant
 [repository]: https://github.com/hassio-addons/repository
+[transformers]: https://huggingface.co/docs/transformers
+[faster-whisper]: https://github.com/SYSTRAN/faster-whisper
+[sherpa-onnx]: https://github.com/k2-fsa/sherpa-onnx
+[onnx-asr]: https://github.com/istupakov/onnx-asr
+[funasr]: https://github.com/modelscope/FunASR

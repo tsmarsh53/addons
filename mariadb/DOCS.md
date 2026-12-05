@@ -1,26 +1,26 @@
-# Home Assistant Add-on: MariaDB
+# Home Assistant App: MariaDB
 
 ## Installation
 
-Follow these steps to get the add-on installed on your system:
+Follow these steps to get the app (formerly known as add-on) installed on your system:
 
-1. Navigate in your Home Assistant frontend to **Settings** -> **Add-ons** -> **Add-on store**.
-2. Find the "MariaDB" add-on and click it.
+1. In Home Assistant, go to **Settings** > **Apps** > **Install app**.
+2. Find the "MariaDB" app and click it.
 3. Click on the "INSTALL" button.
 
 ## How to use
 
 1. Set the `logins` -> `password` field to something strong and unique.
-2. Start the add-on.
-3. Check the add-on log output to see the result.
+2. Start the app.
+3. Check the app log output to see the result.
 4. Add the `recorder` integration to your Home Assistant configuration.
 
-## Add-on Configuration
+## App configuration
 
-The MariaDB server add-on can be tweaked to your likings. This section
-describes each of the add-on configuration options.
+The MariaDB server app can be tweaked to your likings. This section
+describes each of the app configuration options.
 
-Example add-on configuration:
+Example app configuration:
 
 ```yaml
 databases:
@@ -42,6 +42,7 @@ rights:
 ### Option: `databases` (required)
 
 Database name, e.g., `homeassistant`. Multiple are allowed.
+A name may only contain letters, digits, `_`, `$` and `-`.
 
 ### Option: `logins` (required)
 
@@ -50,6 +51,7 @@ This section defines a create user definition in MariaDB. [Create User][createus
 ### Option: `logins.username` (required)
 
 Database user login, e.g., `homeassistant`. [User Name][username] documentation.
+A user name may only contain letters, digits, spaces, `_`, `-`, `.` and `@`.
 
 ### Option: `logins.password` (required)
 
@@ -110,9 +112,8 @@ In case you've found a bug, please [open an issue on our GitHub][issue].
 [grant]: https://mariadb.com/kb/en/grant/
 [migration-issues]: https://github.com/home-assistant/core/issues/125339
 [mariadb-ha-recorder]: https://www.home-assistant.io/integrations/recorder/
-[discord]: https://discord.gg/c5DvZ4e
+[discord]: https://www.home-assistant.io/join-chat
 [forum]: https://community.home-assistant.io
-[i386-shield]: https://img.shields.io/badge/i386-yes-green.svg
-[issue]: https://github.com/home-assistant/addons/issues
+[issue]: https://github.com/home-assistant/app-mariadb/issues
 [reddit]: https://reddit.com/r/homeassistant
 [repository]: https://github.com/hassio-addons/repository

@@ -1,5 +1,51 @@
 # Changelog
 
+## 2.1.0
+
+- Update base image to Alpine 3.24
+- Publish app to GHCR
+
+## 2.0.1
+
+- Strip whitespace from DuckDNS API token (avoids fatal errors from copy-paste spaces)
+
+## 2.0.0
+
+- Remove unsupported architectures (armhf, armv7, i386)
+- Update to Alpine 3.23
+
+## 1.26.0
+
+- Updated dehydrated fork with support for single-txt domains
+- Use the new dehydrated script parameters which handles individual domain processing now
+
+## 1.25.0
+
+- Wildcard support when using domains as "*.yourDomain.duckdns.org > yourDomain.duckdns.org"
+
+## 1.24.0
+
+- Add a pass to combine individual domains into a single certificate
+
+## 1.23.0
+
+- Improve GREP syntax for better stability for tokens with dashes
+
+## 1.22.0
+
+- Fix bashio logger issue
+
+## 1.21.0
+
+- Call Dehydrator per-domain or alias due to limitation in DuckDNS which can only handle a single TXT record at a time
+- Log the domain or alias being processed
+- Remove filtering of the domain = alias, otherwise, aliases are not getting renewed
+- Increase DuckDNS name server timeout to 120s
+
+## 1.20.0
+
+- Only deploy challenge for the main domain, aliases are handled through CNAME records
+
 ## 1.19.0
 
 - Wait for up to 60 seconds for TXT record to propagate when deploying challenges

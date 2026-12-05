@@ -1,17 +1,17 @@
-# Home Assistant Add-ons: The official repository
+# Home Assistant Apps: The official repository
 
-Add-ons for Home Assistant allow you to extend the functionality
-around your Home Assistant setup. These add-ons can consist of an application
+Apps (formerly known as add-ons) for Home Assistant allow you to extend the functionality
+around your Home Assistant setup. These apps can consist of an application
 that Home Assistant can integrate with (e.g., a [MQTT broker](/mosquitto/README.md) or [database server](/mariadb/README.md))
 or allow access to your Home Assistant configuration (e.g., via [Samba](/samba/README.md) or using
 the [File Editor](/configurator/README.md)).
 
-Add-ons can be installed and configured via the Home Assistant frontend on
+Apps can be installed and configured via the Home Assistant frontend on
 systems that have installed Home Assistant.
 
 [![Home Assistant - A project from the Open Home Foundation](https://www.openhomefoundation.org/badges/home-assistant.png)](https://www.openhomefoundation.org/)
 
-## Add-ons provided by this repository
+## Apps provided by this repository
 
 - **[CEC Scanner](/cec_scan/README.md)**
 
@@ -19,11 +19,7 @@ systems that have installed Home Assistant.
 
 - **[deCONZ](/deconz/README.md)**
 
-    Control a Zigbee network using ConBee or RaspBee hardware by Dresden Elektronik.
-
-- **[DHCP server](/dhcp_server/README.md)**
-
-    A simple DHCP server.
+    Control a Zigbee network using ConBee or RaspBee hardware by dresden elektronik.
 
 - **[Dnsmasq](/dnsmasq/README.md)**
 
@@ -40,10 +36,6 @@ systems that have installed Home Assistant.
 - **[Git pull](/git_pull/README.md)**
 
     Load and update configuration files for Home Assistant from a Git repository.
-
-- **[Google Assistant SDK](/google_assistant/README.md)**
-
-    A virtual personal assistant developed by Google.
 
 - **[Let's Encrypt](/letsencrypt/README.md)**
 
@@ -73,9 +65,9 @@ systems that have installed Home Assistant.
 
     Allow logging in remotely to Home Assistant using SSH or just the web terminal with Ingress.
 
-- **[TellStick](/tellstick/README.md)**
+- **[Voice Support](/voice_support/README.md)**
 
-    TellStick and TellStick Duo service.
+    Extra voice support for the next generation voice stack in Home Assistant.
 
 - **[Z-Wave JS](/zwave_js/README.md)**
 
@@ -91,18 +83,18 @@ You have several options to get them answered:
 - The Home Assistant [Community Forum][forum].
 - Join the [Reddit subreddit][reddit] in [/r/homeassistant][reddit].
 
-In case you've found a bug, please [open an issue on our GitHub][issue].
+In case you've found a bug, please open an issue in the app's own repository.
+The [new issue page][issue] links to the repository of each app.
 
-## Developing your own add-ons
+## Developing your own apps
 
-In case you are interested in developing your own add-on, this
+In case you are interested in developing your own app, this
 repository can be a great source of inspiration. For more information
-about developing an add-on, please see our
+about developing an app, please see our
 [documentation for developers][dev-docs].
 
-[discord]: https://discord.gg/c5DvZ4e
+[discord]: https://www.home-assistant.io/join-chat
 [forum]: https://community.home-assistant.io
-[i386-shield]: https://img.shields.io/badge/i386-no-red.svg
-[issue]: https://github.com/home-assistant/addons/issues
+[issue]: https://github.com/home-assistant/apps/issues/new/choose
 [reddit]: https://reddit.com/r/homeassistant
-[dev-docs]: https://developers.home-assistant.io/docs/add-ons/
+[dev-docs]: https://contributors.home-assistant.io/apps/

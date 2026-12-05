@@ -1,5 +1,65 @@
 # Changelog
 
+## 12.11.0
+
+- Show timestamps in app logs by default
+- Shorten the enabled_shares label and tidy DOCS.md
+- Keep the container exit code at 0 when nmbd or wsdd get SIGTERM
+- Pass the password to smbpasswd with printf
+- Move the s6 user bundle to user-bundles.d
+- Update base image to 3.24-2026.11.0
+- Publish app to GHCR
+
+## 12.10.0
+
+- Rename the `addons` and `addon_configs` shares to `local_apps` and `app_configs` to match Home Assistant's app terminology. Existing `enabled_shares` configurations are migrated automatically on start (extending the lower-case normalization added in 12.8.1).
+- Both the new (`local_apps`/`app_configs`) and legacy (`addons`/`addon_configs`) share names stay exposed, so existing SMB connections keep working while you move to the new names.
+- Log a warning when a client connects to a deprecated `addons`/`addon_configs` share, indicating which new share to switch to.
+- Exit cleanly with code 0 on shutdown instead of 143, so the Supervisor no longer warns about the add-on not handling `SIGTERM`.
+- Migrate to the new `local_apps` and `all_app_configs` folder mappings introduced in Home Assistant Supervisor.
+- Update base image to 3.24-2026.06.1
+
+## 12.9.0
+
+- Add configuration option to disable WSDD. When disabled, the wsdd service is
+  not started and the host is no longer advertised for automatic discovery.
+  Shares remain reachable by hostname or IP address.
+
+## 12.8.1
+
+- Normalize stored `enabled_shares` values to lower case at startup. Values
+  were already handled case-insensitively at runtime; this persists the
+  canonical form in preparation for a stricter schema in a future release.
+
+## 12.8.0
+- Add configuration option to disable NetBIOS. When disabled, the nmbd service is not started and only port 445 is allowed (port 139 is blocked.)
+
+## 12.7.1
+
+- Enabled kernel oplocks in smb.conf to ensure changes made to files on disk are available immediately via SMBD. This covers all shares except backup, and media as the contents shouldn't be changed by the server once they're written in those shares.
+
+## 12.7.0
+
+- Add Windows automatic discovery support with WSDD
+
+## 12.6.1
+
+- Support spaces in configurable username
+
+## 12.6.0
+
+- Do initial healthcheck after 3s to speedup startup
+- Update base image to Alpine 3.23 (base image tag 3.23-2026.02.0)
+- Drop builds of unsupported architectures
+
+## 12.5.4
+
+- Fix invalid inverted commas in server signing parameter
+
+## 12.5.3
+
+- Add option for setting server signing parameter
+
 ## 12.5.2
 
 - Avoid binding to disabled network interfaces

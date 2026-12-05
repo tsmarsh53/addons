@@ -1,5 +1,92 @@
 # Changelog
 
+## 6.5.0
+
+- Update certbot-dns-multi to 5.3.1, bug fixes and new DNS provider (see [lego's changelog](https://github.com/go-acme/lego/blob/v5.3.1/CHANGELOG.md) for details). 
+
+## 6.4.0
+
+- Update certbot-dns-multi to 5.2.2, adding several DNS providers (see [lego's changelog](https://github.com/go-acme/lego/blob/v5.2.2/CHANGELOG.md) for details). The following deprecated DNS providers have been removed: `googledomains`, `azure` (replaced by `azuredns`), `cloudxns`, `dnspod`, `brandit`, `iwantmyname`, `iij` (replaced by `iijdpf`).
+
+## 6.3.2
+
+- No longer override lego's DNS propagation timeout with `propagation_seconds`. Allows lego configuration and defaults.
+
+## 6.3.1
+
+- Add HTTP request DNS provider support
+
+## 6.3.0
+
+- Update certbot-dns-multi to 4.33.0, adding several DNS providers (see [lego's changelog](https://github.com/go-acme/lego/blob/v4.33.0/CHANGELOG.md) for details).
+- Add `dns_multi_nameservers` option for split DNS setups where local DNS causes zone lookup failures.
+
+## 6.2.0
+
+- Update certbot-dns-multi to 4.32.0, adding several DNS providers (see [lego's changelog](https://github.com/go-acme/lego/blob/v4.32.0/CHANGELOG.md) for details).
+
+## 6.1.1
+
+- Add Bunny DNS provider support
+
+## 6.1.0
+
+- Add `force_renew` option to force certificate renewal regardless of expiry date
+
+## 6.0.4
+
+- Require `dns.provider` if DNS challenge is set
+- Clean up cache files from the build to reduce image size
+
+## 6.0.3
+
+- Fix issuing certificates when `acme_root_ca_cert` is set
+
+## 6.0.2
+
+- Fix propagation seconds not being correctly applied to certbot-dns-multi providers
+
+## 6.0.1
+
+- Fix Route 53 DNS provider failing with "Missing Region" error
+- Add optional `aws_region` configuration option (defaults to `us-east-1`)
+
+## 6.0.0
+
+This release migrates most DNS challenge providers from individual certbot
+plugins to [certbot-dns-multi](https://github.com/alexzorin/certbot-dns-multi),
+which uses the [lego ACME library](https://go-acme.github.io/lego/) under the
+hood. This significantly reduces maintenance burden and makes it easier to
+support new DNS providers in the future. Existing configurations will continue
+to work for most providers without changes. A few provider-specific options
+that have no lego equivalent have been removed or are now ignored - see the
+breaking changes below.
+
+### Breaking changes
+
+- Remove `cloudns_sub_auth_user` option (not supported by lego)
+- Remove `rfc2136_sign_query` option (not supported by lego)
+- Remove `transip_global_key` option (not supported by lego)
+- Remove `linode_version` option: only Linode API v4 is supported
+- Ignore `dreamhost_baseurl` option (not supported by lego, default URL is used)
+- Ignore `gandi_sharing_id`, `ionos_endpoint`, `joker_domain` options (not supported by lego)
+- Hetzner option `hetzner_api_token` now requires Hetzner Cloud API token, old Hetzner DNS token is no longer supported
+- Drop unsupported armhf, armv7, and i386 architectures
+
+### Other changes
+
+- Add generic `dns-lego` provider for any lego-supported DNS provider
+  - Specify `lego_provider` (lego provider name) and `lego_env` (list of KEY=VALUE env vars)
+  - Supports 180+ DNS providers without needing to add new certbot plugins
+- Replace individual certbot DNS plugins with certbot-dns-multi (lego-based)
+- Migrate from Alpine to Debian base image (trixie-2025.12.2) for lego support
+- Deprecate dns-azure provider: uses legacy certbot-dns-azure plugin
+- Deprecate dns-he provider: uses legacy certbot-dns-hurricane-electric plugin
+
+## 5.4.10
+
+- Update certbot-dns-desec to 1.3.1
+
 ## 5.4.9
 
 - Fix pending issue in 5.4.8 with trust store when using a custom ACME server
