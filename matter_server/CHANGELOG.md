@@ -1,5 +1,13 @@
 # Changelog
 
+## 9.4.0
+
+- Update [Matter Server from 1.5.5 to 1.6.2](https://github.com/matter-js/matterjs-server/blob/main/CHANGELOG.md)
+  - Add convenient support for Atomic Write Interactions (used by Thermostats)
+  - Many new Dashboard cluster command panels and endpoint label/semantic tag display
+  - Many new Custom cluster definitions, some officially provided by Aqara and Zimi
+  - Multiple Optimizations and Fixes in the Matter stack, BLE-Proxy handling and more
+
 ## 9.3.0
 
 - Update [Matter Server from 1.4.0 to 1.5.5](https://github.com/matter-js/matterjs-server/blob/main/CHANGELOG.md)

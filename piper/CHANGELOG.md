@@ -1,5 +1,41 @@
 # Changelog
 
+## 2.5.7
+
+Includes wyoming-piper 2.5.7 and piper-tts 1.9.2.
+
+## Fixes
+
+- A custom voice renamed in the web interface is still found when requested by its dataset name, instead of failing with "voice not found" (#27)
+- Arabic voices no longer fail on a single sentence over 12000 characters (piper-tts 1.9.2)
+- No more deprecation warning about `bashio::addon.options` on every start (#21)
+
+## Voices
+
+- New voices: `ml_IN-google-medium` (Malayalam) and `te_IN-google-medium` (Telugu), plus updated files for 6 voices (#27)
+
+## Maintenance
+
+- Update uv to 0.13.15 (#24)
+
+## 2.5.6
+
+Includes wyoming-piper 2.5.6 and piper-tts 1.9.1.
+
+## Fixes
+
+- Fix a memory leak: every synthesized sentence part kept about 160 bytes alive, so the app's memory grew for as long as it ran (#25)
+- Words on either side of `…` are no longer spoken as one word (piper-tts 1.9.1)
+
+## Voices
+
+- New voice: `uz_UZ-cv30fd02-medium` (Uzbek), plus updated files for 9 voices (#25)
+
+## Maintenance
+
+- Update uv to 0.13.13 (#20)
+- Update the `home-assistant/workflows` actions to v0.2.0 (#22)
+
 ## 2.5.5
 
 Includes wyoming-piper 2.5.5 and piper-tts 1.9.0.
